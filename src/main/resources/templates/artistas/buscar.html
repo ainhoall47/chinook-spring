@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragmentos :: cabeza('Buscar artistas')}">
     <meta charset="UTF-8">
     <title>Buscar artistas · Chinook</title>
-    <link rel="stylesheet" th:href="@{/css/chinook.css}" href="../../static/css/chinook.css">
 </head>
 <body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
     <h1>Buscar artistas</h1>
     <form th:action="@{/artistas/buscar}" class="buscador" method="get">
         <label for="texto">Nombre</label>
@@ -16,7 +17,7 @@
        - el párrafo «Artistas que contienen «metal»: 3», con el texto y el número de resultados;
        - si la lista está vacía, «No hay ningún artista con ese texto.»;
        - si no, una lista <ul> con un <li> por artista, con su nombre -->
-    <th:block th:unless="${artistas != null}">
+    <th:block th:if="${artistas != null}">
         <p th:text="|Artistas que contienen ${texto}: ${artistas.size()}|">Artistas que contienen metal: 3</p>
         <ul th:unless="${artistas.isEmpty()}">
             <li th:each="artista : ${artistas}">
@@ -24,6 +25,7 @@
             </li>
         </ul>
     </th:block>
-    <p><a href="/">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>
 </html>

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragmentos :: cabeza(${artista.nombre})}">
     <meta charset="UTF-8">
-    <title th:text="${artista.nombre} + ' · Chinook'">AC/DC · Chinook</title>
-    <link rel="stylesheet" th:href="@{/css/chinook.css}" href="../../static/css/chinook.css">
+    <title>AC/DC · Chinook</title>
 </head>
 <body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
     <h1 th:text="${artista.nombre}">AC/DC</h1>
 
     <p th:if="${artista.albumes.isEmpty()}">Este artista no tiene álbumes en la tienda.</p>
@@ -18,7 +19,7 @@
             </li>
         </ul>
     </th:block>
-
-    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>
 </html>

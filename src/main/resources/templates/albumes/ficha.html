@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragmentos :: cabeza(${album.titulo})}">
     <meta charset="UTF-8">
-    <title th:text="|${album.titulo} · Chinook|">Let There Be Rock · Chinook</title>
-    <link rel="stylesheet" th:href="@{/css/chinook.css}" href="../../static/css/chinook.css">
+    <title>Let There Be Rock · Chinook</title>
 </head>
 <body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
     <h1 th:text="${album.titulo}">Let There Be Rock</h1>
     <p>De<a th:text="${album.artista.nombre}" th:href="@{/artistas/{id}(id=${album.artista.id})}">AC/DC</a></p>
 
@@ -23,6 +24,7 @@
         </tr>
         </tbody>
     </table>
-    <p><a href="/">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>
 </html>
