@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${artista.nombre} + ' · Chinook'">AC/DC · Chinook</title>
+</head>
+    <body>
+        <h1 th:text="${artista.nombre}">AC/DC</h1>
+        <p>Álbumes en la tienda: <span th:text="${artista.albumes.size()}">2</span></p>
+        <p><a href="/">Volver a la portada</a></p>
+    </body>
+</html>

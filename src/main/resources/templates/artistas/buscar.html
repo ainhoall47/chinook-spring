@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar artistas · Chinook</title>
+</head>
+<body>
+    <h1>Buscar artistas</h1>
+    <form action="/artistas/buscar" method="get">
+        <label for="texto">Nombre</label>
+        <input id="texto" name="texto" th:value="${texto}">
+        <button type="submit">Buscar</button>
+    </form>
+    <p th:text="|Has buscado «${texto}»|">Has buscado «metal»</p>
+</body>
+</html>

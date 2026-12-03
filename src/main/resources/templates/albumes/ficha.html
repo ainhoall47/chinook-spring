@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="|${album.titulo} · Chinook|">Let There Be Rock · Chinook</title>
+</head>
+<body>
+    <h1 th:text="${album.titulo}">Let There Be Rock</h1>
+    <p>De <span th:text="${album.artista.nombre}">AC/DC</span></p>
+    <p th:text="|${album.pistas.size()} pistas|">8 pistas</p>
+    <p><a href="/">Volver a la portada</a></p>
+</body>
+</html>
