@@ -4,9 +4,18 @@
     <meta charset="UTF-8">
     <title th:text="${artista.nombre} + ' · Chinook'">AC/DC · Chinook</title>
 </head>
-    <body>
-        <h1 th:text="${artista.nombre}">AC/DC</h1>
-        <p>Álbumes en la tienda: <span th:text="${artista.albumes.size()}">2</span></p>
-        <p><a href="/">Volver a la portada</a></p>
-    </body>
+<body>
+    <h1 th:text="${artista.nombre}">AC/DC</h1>
+
+    <p th:if="${artista.albumes.isEmpty()}">Este artista no tiene álbumes en la tienda.</p>
+
+    <th:block th:unless="${artista.albumes.isEmpty()}">
+        <p th:text="|${artista.albumes.size()} álbumes:|">2 álbumes:</p>
+        <ul>
+            <li th:each="album : ${artista.albumes}" th:text="${album.titulo}">Let There Be Rock</li>
+        </ul>
+    </th:block>
+
+    <p><a href="/">Volver a la portada</a></p>
+</body>
 </html>

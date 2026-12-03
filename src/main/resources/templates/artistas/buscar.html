@@ -11,6 +11,16 @@
         <input id="texto" name="texto" th:value="${texto}">
         <button type="submit">Buscar</button>
     </form>
-    <p th:text="|Has buscado «${texto}»|">Has buscado «metal»</p>
+    <!-- TODO 1: un bloque que solo aparezca si el controlador ha buscado (si "artistas" está en el modelo). Dentro:
+       - el párrafo «Artistas que contienen «metal»: 3», con el texto y el número de resultados;
+       - si la lista está vacía, «No hay ningún artista con ese texto.»;
+       - si no, una lista <ul> con un <li> por artista, con su nombre -->
+    <th:block th:unless="${artistas != null}">
+        <p th:text="|Artistas que contienen ${texto}: ${artistas.size()}|">Artistas que contienen metal: 3</p>
+        <ul th:unless="${artistas.isEmpty()}">
+            <li th:each="artista : ${artistas}" th:text="${artista.nombre()}">Let There Be Rock</li>
+        </ul>
+    </th:block>
+    <p><a href="/">Volver a la portada</a></p>
 </body>
 </html>

@@ -28,6 +28,10 @@ public class ArtistaController {
     public String buscar(@RequestParam(defaultValue = "") String texto, Model model) {
         // El texto vuelve a la vista para que el formulario lo muestre otra vez
         model.addAttribute("texto", texto);
+        // Solo se busca si han escrito algo: si no, la vista no recibe "artistas"
+        if (!texto.isBlank()) {
+            model.addAttribute("artistas", artistaService.buscarPorNombre(texto));
+        }
         return "artistas/buscar";
     }
 

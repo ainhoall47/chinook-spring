@@ -7,7 +7,21 @@
 <body>
     <h1 th:text="${album.titulo}">Let There Be Rock</h1>
     <p>De <span th:text="${album.artista.nombre}">AC/DC</span></p>
-    <p th:text="|${album.pistas.size()} pistas|">8 pistas</p>
+
+    <!-- TODO 2: una tabla con una fila por pista (columnas #, Pista y Duración).
+                La primera columna, numerada 1, 2, 3… con la variable de estado -->
+    <table>
+        <thead>
+        <tr><th>#</th><th>Pista</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="pista, estado : ${album.pistas}">
+            <td th:text="${estado.count}">1</td>
+            <td th:text="${pista.nombre}">Go Down</td>
+            <td th:text="${pista.duracion}">5:31</td>
+        </tr>
+        </tbody>
+    </table>
     <p><a href="/">Volver a la portada</a></p>
 </body>
 </html>
