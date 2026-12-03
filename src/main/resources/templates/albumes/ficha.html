@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="|${album.titulo} · Chinook|">Let There Be Rock · Chinook</title>
+    <link rel="stylesheet" th:href="@{/css/chinook.css}" href="../../static/css/chinook.css">
 </head>
 <body>
     <h1 th:text="${album.titulo}">Let There Be Rock</h1>
-    <p>De <span th:text="${album.artista.nombre}">AC/DC</span></p>
+    <p>De<a th:text="${album.artista.nombre}" th:href="@{/artistas/{id}(id=${album.artista.id})}">AC/DC</a></p>
 
     <!-- TODO 2: una tabla con una fila por pista (columnas #, Pista y Duración).
                 La primera columna, numerada 1, 2, 3… con la variable de estado -->
